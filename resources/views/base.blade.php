@@ -27,6 +27,9 @@
                         <li class="nav-item">
                             <a class="nav-link" href="/">Главная</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/contact">Обратная связь</a>
+                        </li>
                         @auth
                         <li class="nav-item">
                             <a class="nav-link" href="/applications">Мои заявки</a>
