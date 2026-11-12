@@ -6,11 +6,9 @@ use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ContactController;
 
-Route::get('/', function () {
-    return view('index');
-});
 
-Route::get('/contact', [ContactController::class, 'index']);
+Route::view('/', 'index');
+Route::view('/contact', 'contact');
 Route::post('/contact', [ContactController::class, 'store']);
 
 Route::middleware('auth')->group(function() {
@@ -22,13 +20,14 @@ Route::middleware('auth')->group(function() {
 });
 
 Route::middleware('guest')->group(function() {
-    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::view('/login', 'auth.login')->name('login');
     Route::post('/login', [AuthController::class, 'login']);
-    Route::get('/register', [AuthController::class, 'showRegister']);
+    Route::view('/register', 'auth.register');
     Route::post('/register', [AuthController::class, 'register']);
 });
 
-Route::middleware('checkRole')->group(function() {
+Route::middleware('СheckRole')->group(function() {
     Route::patch('/applications/{id}', [ApplicationController::class, 'update']);
     Route::get('/admin', [AdminController::class, 'index']);
+    Route::get('/appeals', [AdminController::class, 'appealsIndex']);
 });

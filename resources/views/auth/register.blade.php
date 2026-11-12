@@ -5,7 +5,19 @@
 
 @section('content')
 
-    <form class="d-flex flex-column align-items-center col-lg-4 mx-auto mt-5 main_form" action="/register" method="post">
+    <x-bf::form class="d-flex flex-column col-lg-4 mx-auto mt-5 main_form" url="/register" method="post">
+        <h1 class="text-center">Регистрация</h1>
+
+        <x-bf::text name="login" label="Логин"/>
+        <x-bf::password name="password" label="Пароль"/>
+        <x-bf::text name="name" label="ФИО"/>
+        <x-bf::text name="phone" label="Телефон"/>
+        <x-bf::text name="email" label="Эл. почта"/>
+
+        <x-bf::submit class="btn main_btn align-self-center mt-3">Зарегистрироваться</x-bf::submit>
+    </x-bf::form>
+
+    <!-- <form class="d-flex flex-column align-items-center col-lg-4 mx-auto mt-5 main_form" action="/register" method="post">
         @csrf
         <h1>Регистрация</h1>
 
@@ -40,6 +52,6 @@
         <div class="mt-3 fw-bold">
             <span>Уже есть аккаунт? <a href="/login">Войти</a></span>
         </div>
-    </form>
+    </form> -->
     
 @endsection

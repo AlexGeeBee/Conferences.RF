@@ -8,7 +8,7 @@
     <h1 class="mt-5">Мои заявки</h1>
 
     @if ($applications->isNotEmpty())
-    <div class="apps d-flex flex-column row-gap-4 mt-5">
+    <div class="apps d-flex column-gap-5 row-gap-4 mt-5 flex-wrap">
         @foreach ($applications as $app)
 
             <div class="app_card">
@@ -21,12 +21,11 @@
 
                 @if ($app->status->name == 'Завершено')
                     @if (!$app->review)
-                        <p class="mt-2 fw-bold">Отзыв:</p>
-                        <form class="d-flex mt-1 align-items-end gap-3" action="/applications/{{ $app->id }}/review" method="post">
-                            @csrf
-                            <textarea name="review" class="form-control" id="exampleFormControlTextarea1" rows="2"></textarea>
-                            <input type="submit" class="btn main_btn" value="Оставить">
-                        </form>
+
+                        <x-bf::form url="/applications/{{ $app->id }}/review" method="post" class="d-flex mt-1 align-items-end gap-3">
+                            <x-bf::textarea name="review" rows="2" label="Отзыв:" />
+                            <x-bf::submit class="btn main_btn">Оставить</x-bf::submit>
+                        </x-bf::form>
 
                     @else
                     <p class="mt-3"><b>Ваш отзыв:</b> <span>{{ $app->review->text }}</span></p>

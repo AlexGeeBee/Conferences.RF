@@ -7,6 +7,7 @@ use App\Models\Application;
 use App\Models\Status;
 use App\Models\RoomType;
 use App\Models\PaymentMethod;
+use App\Models\Contact;
 
 class AdminController extends Controller {
 
@@ -35,14 +36,21 @@ class AdminController extends Controller {
         
         $apps = $query->paginate(8);
 
-        $statuses = Status::all();
+        $statuses = Status::pluck('name', 'id')->all();
+        $statuses_all = Status::all();
         $roomTypes = RoomType::all();
         $pms = PaymentMethod::all();
         return view('admin.index', [
             'applications' => $apps, 
             'statuses' => $statuses,
+            'statuses_all' => $statuses_all,
             'roomTypes' => $roomTypes,
             'paymentMethods' => $pms
             ]);
+    }
+
+    public function appealsIndex() {
+        $appeals = Contact::all();
+        return view('admin.appeals', ['appeals' => $appeals]);
     }
 }

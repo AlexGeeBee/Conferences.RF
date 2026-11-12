@@ -12,7 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->alias(['checkRole' => CheckRole::class]);
+        $middleware->alias(['СheckRole' => CheckRole::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

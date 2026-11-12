@@ -14,7 +14,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container-fluid d-flex aling-items-center">
             <a class="navbar-brand ms-lg-5" href="/">
-                <h1 class="text-light">Конференции.РФ</h1>
+                <h2 class="nav_logo">Конференции.РФ</h2>
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,6 +40,9 @@
                         @if (auth()->user()->role_id == 2)
                             <li class="nav-item">
                                 <a class="nav-link" href="/admin">Все заявки</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/appeals">Обращения</a>
                             </li>
                         @endif
                         @endauth
@@ -80,13 +83,13 @@
         @endif
 
         @if ($errors->any())
-            <div class="alert alert-danger">
+            <x-alert type="danger">
                 <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
                 </ul>
-            </div>
+            </x-alert>
         @endif
 
         @yield('content')

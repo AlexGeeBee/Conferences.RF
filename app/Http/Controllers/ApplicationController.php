@@ -10,20 +10,14 @@ use App\Models\Review;
 
 class ApplicationController extends Controller {
     public function index() {
-        if (isset(auth()->user()->applications)) {
-            $apps = auth()->user()->applications;
-            return view('applications.index', ['applications' => $apps]);
-        }
-        else {
-            return view('applications.index');
-        }
-        
+        $apps = auth()->user()->applications;
+        return view('applications.index', ['applications' => $apps]);
 
     }
 
     public function create() {
-        $pays = PaymentMethod::all();
-        $rooms = RoomType::all();
+        $pays = PaymentMethod::pluck('name', 'id')->all();
+        $rooms = RoomType::pluck('name', 'id')->all();
 
         return view('applications.create', ['payment_methods' => $pays, 'room_types' => $rooms]);
     }
