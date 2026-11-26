@@ -7,13 +7,7 @@ use App\Models\User;
 use App\Http\Requests\StoreUserRequest;
 
 class AuthController extends Controller {
-    // public function showLogin() {
-    //     return view('auth.login');
-    // }
-    // public function showRegister() {
-    //     return view('auth.register');
-    // }
-
+    
     public function login(Request $request) {
         $creds = $request->only('login', 'password');
 

@@ -12,7 +12,6 @@ class ApplicationController extends Controller {
     public function index() {
         $apps = auth()->user()->applications;
         return view('applications.index', ['applications' => $apps]);
-
     }
 
     public function create() {

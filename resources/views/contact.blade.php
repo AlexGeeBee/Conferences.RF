@@ -13,7 +13,7 @@
     <x-bf::email name="email" label="Электронная почта"/>
     <x-bf::textarea name="text" label="Текст обращения"/>
     
-    <x-bf::file name="file" label="Прикрепить изображение" accept=".jpg,.png,.jpeg,.gif"/>
+    <x-bf::file name="files[]" label="Прикрепить изображение" accept=".jpg,.png,.jpeg,.gif" multiple/>
     <p class="spec_text mt-2 ms-1">Допустимые форматы: JPG, PNG, GIF. Максимальный размер: 2 МБ</p>
 
     <x-bf::submit class="btn main_btn mt-3 align-self-end">Отправить</x-bf::submit>

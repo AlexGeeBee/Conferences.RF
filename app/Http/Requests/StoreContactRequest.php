@@ -19,7 +19,8 @@ class StoreContactRequest extends FormRequest
             'name' => 'required|string',
             'email' => 'required|string|email',
             'text' => 'required|string',
-            'file' => 'nullable|image|mimes:jpeg,png,gif|max:2048'
+            'files' => 'nullable|array|max:3',
+            'files.*' => 'image|mimes:jpeg,png,gif|max:2048'
         ];
     }
 
