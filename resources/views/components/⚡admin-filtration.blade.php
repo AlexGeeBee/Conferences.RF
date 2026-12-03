@@ -23,7 +23,10 @@ new class extends Component {
     #[Url]
     public string $sort = 'date_desc';
 
-    public function render() {
+    public $status_history;
+
+    public function render()
+    {
         $query = Application::query();
 
         if ($this->search !== '') {
@@ -40,8 +43,7 @@ new class extends Component {
         }
         if ($this->sort === 'date_asc') {
             $query->orderBy('event_date');
-        }
-        else {
+        } else {
             $query->orderBy('event_date', 'desc');
         }
 
@@ -61,12 +63,14 @@ new class extends Component {
         ]);
     }
 
-    public function clearFilters() {
+    public function clearFilters()
+    {
         $this->reset('search', 'status', 'room_type', 'payment', 'sort');
         $this->resetPage();
     }
 
-    public function updated($property) {
+    public function updated($property)
+    {
         if (in_array($property, get_object_vars($this))) {
             $this->resetPage();
         }
@@ -130,11 +134,10 @@ new class extends Component {
         </div>
     </form>
 
-
     <div class="admin_list d-flex mt-4 flex-wrap gap-4 justify-content-center justify-content-lg-start">
 
         @foreach ($applications as $app)
-        <div class="d-flex flex-column justify-content-between">
+        <div class="d-flex flex-column justify-content-between admin_app_card">
             <div>
                 <span class="spec_text">Заявка №{{ $loop->iteration }}</span>
                 <p><b>ID заявки:</b> {{ $app->id }}</p>
@@ -151,9 +154,53 @@ new class extends Component {
                     <x-bf::select name="status" label="Изменить статус: " :choices="$statuses" :selected="$app->status_id" />
                     <x-bf::submit class="btn main_btn">Изменить</x-bf::submit>
                 </x-bf::form>
+
+                <!-- ИСТОРИЯ СТАТУСОВ -->
+                <p class="text-center mt-2 status_link" data-bs-toggle="modal" data-bs-target="#exampleModal{{ $app->id }}">История изменения статуса</p>
+
+                @push('modals')
+                <div class="modal fade" id="exampleModal{{ $app->id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel">История изменения статуса заявки</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">ID записи</th>
+                                            <th scope="col">Статус</th>
+                                            <th scope="col">Когда изменен</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        
+                                        @foreach ($status_history as $rec)
+                                        @if ($rec->application_id == $app->id)
+                                            <tr>
+                                                <th scope="row">{{ $rec->id }}</th>
+                                                <td>{{ $rec->status->name }}</td>
+                                                <td>{{ $rec->created_at }}</td>
+                                            </tr>
+                                        @endif
+                                        @endforeach
+
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endpush
+
             </div>
         </div>
         @endforeach
     </div>
-    
+
 </div>

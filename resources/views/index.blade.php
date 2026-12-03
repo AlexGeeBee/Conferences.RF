@@ -19,15 +19,31 @@
         <div class="carousel-inner">
             <div class="carousel-item active">
                 <img src="{{ asset('assets/img/photo-1.jpg') }}" class="d-block mx-auto" alt="Фото помещения" width="1000px" height="550px">
-            </div>
-            <div class="carousel-item">
-                <img src="{{ asset('assets/img/photo-2.jpg') }}" class="d-block mx-auto" alt="Фото помещения" width="1000px" height="550px">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5 class="m-0">Кинозал</h5>
+                    <p class="mt-1">Цена: 3000р</p>
+                </div>
             </div>
             <div class="carousel-item">
                 <img src="{{ asset('assets/img/photo-3.jpg') }}" class="d-block mx-auto" alt="Фото помещения" width="1000px" height="550px">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5 class="m-0">Коворкинг</h5>
+                    <p class="mt-1">Цена: 1000р</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="{{ asset('assets/img/photo-2.jpg') }}" class="d-block mx-auto" alt="Фото помещения" width="1000px" height="550px">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5 class="m-0">Кинозал</h5>
+                    <p class="mt-1">Цена: 2000р</p>
+                </div>
             </div>
             <div class="carousel-item">
                 <img src="{{ asset('assets/img/photo-4.jpg') }}" class="d-block mx-auto" alt="Фото помещения" width="1000px" height="550px">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5 class="m-0">Аудитория</h5>
+                    <p class="mt-1">Цена: 1500р</p>
+                </div>
             </div>
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">

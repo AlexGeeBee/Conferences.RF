@@ -8,11 +8,14 @@ use App\Models\Status;
 use App\Models\RoomType;
 use App\Models\PaymentMethod;
 use App\Models\Contact;
+use App\Models\ApplicationStatusHistory;
+use App\Models\User;
 
 class AdminController extends Controller {
 
     public function index(Request $request) {
         $query = Application::query();
+        $status_history = ApplicationStatusHistory::all();
 
         if ($request->search) {
             $query->where('event', 'like', "%{$request->search}%");
@@ -45,12 +48,32 @@ class AdminController extends Controller {
             'statuses' => $statuses,
             'statuses_all' => $statuses_all,
             'roomTypes' => $roomTypes,
-            'paymentMethods' => $pms
+            'paymentMethods' => $pms,
+            'status_history' => $status_history
             ]);
     }
 
     public function appealsIndex() {
         $appeals = Contact::all();
         return view('admin.appeals', ['appeals' => $appeals]);
+    }
+
+    public function allUsers() {
+        $users = User::withTrashed()->get();
+        return view('admin.users', ['users' => $users]);
+    }
+
+    public function deleteUser(Request $request, int $id) {
+        $user = User::findOrFail($id);
+        $user->delete();
+
+        return redirect('/users')->with('success', 'Пользователь удален');
+    }
+
+    public function restoreUser(Request $request, int $id) {
+        $user = User::withTrashed()->find($id);
+        $user->restore();
+
+        return redirect('/users')->with('success', 'Пользователь восстановлен');
     }
 }

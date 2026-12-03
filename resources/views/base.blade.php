@@ -42,6 +42,9 @@
                                 <a class="nav-link" href="/admin">Все заявки</a>
                             </li>
                             <li class="nav-item">
+                                <a class="nav-link" href="/users">Все пользователи</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link" href="/appeals">Обращения</a>
                             </li>
                         @endif
@@ -58,7 +61,7 @@
                         </li>
                         @else
                         <span class="fs-5 me-2">{{ auth()->user()->name }}</span>
-                        <form action="/logout" method="post">
+                        <form class="mb-0" action="/logout" method="post">
                             @csrf
                             <input type="submit" class="btn second_btn" value="Выход">
                         </form>

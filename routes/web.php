@@ -17,17 +17,24 @@ Route::middleware('auth')->group(function() {
     Route::get('/applications/create', [ApplicationController::class, 'create']);
     Route::post('/applications/create', [ApplicationController::class, 'store']);
     Route::post('/applications/{id}/review', [ApplicationController::class, 'storeReview']);
+    Route::post('/applications/{id}/editReview', [ApplicationController::class, 'editReview']);
+    Route::post('/applications/{id}/delete', [ApplicationController::class, 'delete']);
+    Route::get('/applications/{id}/edit', [ApplicationController::class, 'showEdit']);
+    Route::patch('/applications/{id}/edit', [ApplicationController::class, 'edit']);
 });
 
 Route::middleware('guest')->group(function() {
     Route::view('/login', 'auth.login')->name('login');
     Route::post('/login', [AuthController::class, 'login']);
     Route::view('/register', 'auth.register');
-    Route::post('/register', [AuthController::class, 'register']);
+    // Route::post('/register', [AuthController::class, 'register']);
 });
 
 Route::middleware('СheckRole')->group(function() {
     Route::patch('/applications/{id}', [ApplicationController::class, 'update']);
     Route::get('/admin', [AdminController::class, 'index']);
     Route::get('/appeals', [AdminController::class, 'appealsIndex']);
+    Route::get('/users', [AdminController::class, 'allUsers']);
+    Route::delete('/users/{id}/delete', [AdminController::class, 'deleteUser']);
+    Route::patch('/users/{id}/restore', [AdminController::class, 'restoreUser']);
 });

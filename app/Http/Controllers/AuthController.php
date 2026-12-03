@@ -7,7 +7,6 @@ use App\Models\User;
 use App\Http\Requests\StoreUserRequest;
 
 class AuthController extends Controller {
-    
     public function login(Request $request) {
         $creds = $request->only('login', 'password');
 
@@ -19,19 +18,19 @@ class AuthController extends Controller {
         return redirect('/login')->with('error', 'Некорректные данные для входа');
     }
 
-    public function register(StoreUserRequest $request) {
-        $validated = $request->validated();
+    // public function register(StoreUserRequest $request) {
+    //     $validated = $request->validated();
         
-        User::create([
-            'login' => $validated['login'],
-            'password' => password_hash($validated['password'], PASSWORD_DEFAULT),
-            'name' => $validated['name'],
-            'phone' => $validated['phone'],
-            'email' => $validated['email']
-        ]);
+    //     User::create([
+    //         'login' => $validated['login'],
+    //         'password' => password_hash($validated['password'], PASSWORD_DEFAULT),
+    //         'name' => $validated['name'],
+    //         'phone' => $validated['phone'],
+    //         'email' => $validated['email']
+    //     ]);
 
-        return redirect('/login')->with('success', 'Вы успешно зарегистрированы. Войдите, чтобы продолжить');
-    }
+    //     return redirect('/login')->with('success', 'Вы успешно зарегистрированы. Войдите, чтобы продолжить');
+    // }
 
     public function logout(Request $request) {
         auth()->logout();

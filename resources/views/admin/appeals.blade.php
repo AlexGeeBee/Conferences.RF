@@ -7,7 +7,7 @@
 
 <h1 class="mt-5">Обращения</h1>
 
-<div class="appeals mt-4 d-flex">
+<div class="appeals mt-4 d-flex gap-4">
     @foreach ($appeals as $appeal)
         <div>
             <p class="spec_text"><b>ID заявки: </b>{{ $appeal->id }}</p>

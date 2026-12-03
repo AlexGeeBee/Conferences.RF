@@ -8,8 +8,12 @@ use App\Models\PaymentMethod;
 use App\Models\RoomType;
 use App\Models\Status;
 use App\Models\User;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Application extends Model {
+
+    use SoftDeletes;
+    
     public $timestamps = false;
 
     public function review() {
