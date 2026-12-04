@@ -104,6 +104,14 @@ class ApplicationController extends Controller {
     public function delete(int $id) {
         $app = Application::findOrFail($id);
         $app->delete();
+        $app->status_id = 5;
+        $app->save();
+
+        $history_record = new ApplicationStatusHistory();
+        $history_record->application_id = $id;
+        $history_record->status_id = 5;
+        $history_record->save();
+
         return redirect('/applications')->with('success', 'Заявка отменена');
     }
 

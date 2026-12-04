@@ -14,8 +14,10 @@
             <p><b>ФИО: </b>{{ $appeal->name }}</p>
             <p><b>Email: </b>{{ $appeal->email }}</p>
             <p><b>Текст: </b>{{ $appeal->text }}</p>
-            <p><b>Изображение: </b></p>
+            @if (!is_null($appeal->file_path))
+            <p><b>Изображения: </b></p>
             <img src="{{ asset('storage/files/lvYcgAIXSFf43CgJVgTCPbaPGrSL8e2f2Uc0F5nt.png') }}" alt="Фото">
+            @endif
         </div>
     @endforeach
 </div>

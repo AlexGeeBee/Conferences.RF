@@ -6,7 +6,7 @@
 @section('content')
 
 <div class="d-flex flex-column">
-    <h1 class="mt-3 mb-4">Главная</h1>
+    <h1 class="mt-3 mb-4">О нас</h1>
     <p>Портал «Конференции.РФ» представляет собой сервис для бронирования помещений для проведения Всероссийских конференций. Данный сервис предназначен для организации процесса выбора помещения для проведения в нем конференции: аудитория, коворкинг, кинозал. Перед началом использования портала пользователю необходимо пройти процедуру регистрации.</p>
 
     <div id="carouselExampleIndicators" class="carousel slide mt-5" data-bs-ride="carousel" data-bs-interval="3000">
@@ -22,6 +22,7 @@
                 <div class="carousel-caption d-none d-md-block">
                     <h5 class="m-0">Кинозал</h5>
                     <p class="mt-1">Цена: 3000р</p>
+                    <p class="mt-1">Вместимость: 100 чел.</p>
                 </div>
             </div>
             <div class="carousel-item">
@@ -29,6 +30,7 @@
                 <div class="carousel-caption d-none d-md-block">
                     <h5 class="m-0">Коворкинг</h5>
                     <p class="mt-1">Цена: 1000р</p>
+                    <p class="mt-1">Вместимость: 30 чел.</p>
                 </div>
             </div>
             <div class="carousel-item">
@@ -36,6 +38,7 @@
                 <div class="carousel-caption d-none d-md-block">
                     <h5 class="m-0">Кинозал</h5>
                     <p class="mt-1">Цена: 2000р</p>
+                    <p class="mt-1">Вместимость: 75 чел.</p>
                 </div>
             </div>
             <div class="carousel-item">
@@ -43,6 +46,7 @@
                 <div class="carousel-caption d-none d-md-block">
                     <h5 class="m-0">Аудитория</h5>
                     <p class="mt-1">Цена: 1500р</p>
+                    <p class="mt-1">Вместимость: 40 чел.</p>
                 </div>
             </div>
         </div>

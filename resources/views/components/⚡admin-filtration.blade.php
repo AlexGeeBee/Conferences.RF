@@ -25,9 +25,11 @@ new class extends Component {
 
     public $status_history;
 
+    protected $paginationTheme = 'bootstrap';
+
     public function render()
     {
-        $query = Application::query();
+        $query = Application::query()->withTrashed();
 
         if ($this->search !== '') {
             $query->where('event', 'like', "%{$this->search}%");
@@ -54,12 +56,15 @@ new class extends Component {
         $roomTypes = RoomType::all();
         $pms = PaymentMethod::all();
 
+        $count = Application::withTrashed()->count();
+
         return $this->view([
             'applications' => $apps,
             'statuses' => $statuses,
             'statuses_all' => $statuses_all,
             'roomTypes' => $roomTypes,
-            'paymentMethods' => $pms
+            'paymentMethods' => $pms,
+            'appsCount' => $count
         ]);
     }
 
@@ -79,6 +84,8 @@ new class extends Component {
 ?>
 
 <div>
+    <p class="fs-5"><b>Всего заявок: </b>{{ $appsCount }}</p>
+
     <form action="/admin" method="get" class="d-flex flex-column gap-3 col-10 mt-4">
         @csrf
         <div class="d-flex justify-content-between row">
@@ -150,13 +157,53 @@ new class extends Component {
                 <p><b>Помещение:</b> {{ $app->roomType->name }}</p>
                 <p><b>Оплата:</b> {{ $app->paymentMethod->name }}</p>
 
-                <x-bf::form url="/applications/{{ $app->id }}" method="patch" class="d-flex flex-column gap-3 mt-3">
+                <x-bf::form url="/applications/{{ $app->id }}" method="patch" class="d-flex flex-column gap-3 mt-3 mb-2">
                     <x-bf::select name="status" label="Изменить статус: " :choices="$statuses" :selected="$app->status_id" />
                     <x-bf::submit class="btn main_btn">Изменить</x-bf::submit>
                 </x-bf::form>
 
+
+                <!-- ВОССТАНОВЛЕНИЕ ЗАЯВКИ -->
+                @if ($app->status->name == 'Отменена пользователем')
+                <div class="d-flex flex-column">
+                    <x-bf::form url="/applications/{{ $app->id }}/restore" method="patch" class="d-flex flex-column mb-0">
+                        <x-bf::submit class="btn yellow_btn">Восстановить</x-bf::submit>
+                    </x-bf::form>
+                </div>
+                @endif
+
+                <!-- ОТКЛОНЕНИЕ ЗАЯВКИ -->
+                @if ($app->status->name == 'Новая')
+                <div class="d-flex flex-column">
+                    <button type="button" class="btn danger_btn" data-bs-toggle="modal" data-bs-target="#rejectModal{{ $app->id }}">Отклонить</button>
+                </div>
+
+                @push('modalReject')
+                <div class="modal fade" id="rejectModal{{ $app->id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="exampleModalLabel">Отклонение заявки</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <x-bf::form url="/applications/{{ $app->id }}/reject" method="patch" class="d-flex flex-column">
+                                    <x-bf::textarea name="reject_reason" label="Укажите причину отклонения" rows="2" />
+
+                                    <div class="align-self-end">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                                        <x-bf::submit class="btn danger_btn">Подтвердить</x-bf::submit>
+                                    </div>
+                                </x-bf::form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @endpush
+                @endif
+
                 <!-- ИСТОРИЯ СТАТУСОВ -->
-                <p class="text-center mt-2 status_link" data-bs-toggle="modal" data-bs-target="#exampleModal{{ $app->id }}">История изменения статуса</p>
+                <p class="text-center mt-3 status_link" data-bs-toggle="modal" data-bs-target="#exampleModal{{ $app->id }}">История изменения статуса</p>
 
                 @push('modals')
                 <div class="modal fade" id="exampleModal{{ $app->id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -176,14 +223,14 @@ new class extends Component {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        
+
                                         @foreach ($status_history as $rec)
                                         @if ($rec->application_id == $app->id)
-                                            <tr>
-                                                <th scope="row">{{ $rec->id }}</th>
-                                                <td>{{ $rec->status->name }}</td>
-                                                <td>{{ $rec->created_at }}</td>
-                                            </tr>
+                                        <tr>
+                                            <th scope="row">{{ $rec->id }}</th>
+                                            <td>{{ $rec->status->name }}</td>
+                                            <td>{{ $rec->created_at }}</td>
+                                        </tr>
                                         @endif
                                         @endforeach
 
@@ -202,5 +249,7 @@ new class extends Component {
         </div>
         @endforeach
     </div>
-
+    <div class="pagination_links mt-5">
+        {{ $applications->links() }}
+    </div>
 </div>

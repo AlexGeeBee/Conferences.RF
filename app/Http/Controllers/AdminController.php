@@ -64,6 +64,10 @@ class AdminController extends Controller {
     }
 
     public function deleteUser(Request $request, int $id) {
+
+        if (auth()->user()->id == $id) {
+            return redirect('users')->with('error', 'Вы не можете удалить себя');
+        }
         $user = User::findOrFail($id);
         $user->delete();
 
@@ -75,5 +79,25 @@ class AdminController extends Controller {
         $user->restore();
 
         return redirect('/users')->with('success', 'Пользователь восстановлен');
+    }
+
+    public function rejectApp(Request $request, int $id) {
+        $validated = $request->validate(['reject_reason' => 'required|string|max:255']);
+
+        $app = Application::findOrFail($id);
+        $app->rejection_reason = $validated['reject_reason'];
+        $app->status_id = 4;
+        $app->save();
+
+        $history_record = new ApplicationStatusHistory();
+        $history_record->application_id = $id;
+        $history_record->status_id = 4;
+        $history_record->save();
+
+        return redirect('/admin')->with('success', 'Заявка отклонена');
+    }
+
+    public function restoreApp(Request $request, int $id) {
+        $app = Application::findOrFail($id);
     }
 }

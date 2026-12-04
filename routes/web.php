@@ -37,4 +37,6 @@ Route::middleware('СheckRole')->group(function() {
     Route::get('/users', [AdminController::class, 'allUsers']);
     Route::delete('/users/{id}/delete', [AdminController::class, 'deleteUser']);
     Route::patch('/users/{id}/restore', [AdminController::class, 'restoreUser']);
+    Route::patch('/applications/{id}/reject', [AdminController::class, 'rejectApp']);
+    Route::patch('/applications/{id}/restore', [AdminController::class, 'restoreApp']);
 });
